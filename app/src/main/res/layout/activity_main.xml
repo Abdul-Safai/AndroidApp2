@@ -83,7 +83,7 @@
                 android:layout_width="8dp"
                 android:layout_height="0dp" />
 
-            <!-- 🔹 ID FIXED HERE -->
+            <!-- Specials button -->
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnSpecial"
                 android:layout_width="0dp"
@@ -109,5 +109,39 @@
         android:padding="12dp"
         android:clipToPadding="false"
         tools:listitem="@layout/menu_item" />
+
+    <!-- Cart summary bar at bottom -->
+    <LinearLayout
+        android:id="@+id/cartBar"
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:orientation="horizontal"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:paddingTop="8dp"
+        android:paddingBottom="8dp"
+        android:gravity="center_vertical"
+        android:background="@color/coffeeDark">
+
+        <TextView
+            android:id="@+id/txtCartSummary"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="No items selected"
+            android:textSize="14sp"
+            android:textColor="@android:color/white" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnViewCart"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="View Cart"
+            android:textAllCaps="false"
+            android:textSize="14sp"
+            android:backgroundTint="@color/coffeeAccent"
+            android:textColor="@android:color/white"
+            app:cornerRadius="16dp" />
+    </LinearLayout>
 
 </LinearLayout>
