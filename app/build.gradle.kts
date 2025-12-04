@@ -51,6 +51,8 @@ dependencies {
     // core + lifecycle (from your version catalog)
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)
+    implementation("androidx.cardview:cardview:1.0.0")
+
 
     // ✅ Compose (needed for Color.kt, Theme.kt, Type.kt)
     implementation(platform(libs.androidx.compose.bom))

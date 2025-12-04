@@ -1,27 +1,69 @@
 package com.trios2025dej.androidapp2
 
-import android.app.Activity
+import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
+import android.widget.Toast
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
+import com.google.android.material.appbar.MaterialToolbar
+import com.google.android.material.button.MaterialButton
+import com.trios2025dej.androidapp2.data.DrinkType
 import com.trios2025dej.androidapp2.repo.CoffeeRepository
-import com.trios2025dej.androidapp2.ui.DrinkAdapter
+import com.trios2025dej.androidapp2.ui.MenuAdapter
+import java.math.RoundingMode
 
-class MainActivity : Activity() {
+class MainActivity : AppCompatActivity() {
 
-    private lateinit var recyclerViewDrinks: RecyclerView
+    private lateinit var recycler: RecyclerView
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        setTheme(R.style.Theme_CoffeeApp) // your theme
         setContentView(R.layout.activity_main)
 
-        recyclerViewDrinks = findViewById(R.id.recyclerViewDrinks)
+        // Toolbar
+        val toolbar = findViewById<MaterialToolbar>(R.id.topAppBar)
+        setSupportActionBar(toolbar)
+        supportActionBar?.setDisplayShowTitleEnabled(false)
 
-        val drinks = CoffeeRepository.getAllDrinks()
-        val adapter = DrinkAdapter(drinks)
+        // RecyclerView
+        recycler = findViewById(R.id.menuList)
+        recycler.layoutManager = LinearLayoutManager(this)
 
-        recyclerViewDrinks.layoutManager = LinearLayoutManager(this)
-        recyclerViewDrinks.adapter = adapter
-        recyclerViewDrinks.setHasFixedSize(true)
+        // Buttons (make sure these IDs exist in XML)
+        val btnHot = findViewById<MaterialButton>(R.id.btnHot)
+        val btnIced = findViewById<MaterialButton>(R.id.btnIced)
+        val btnSpecial = findViewById<MaterialButton>(R.id.btnSpecial)
+
+        // Default: HOT
+        loadCategory(DrinkType.HOT)
+
+        btnHot.setOnClickListener {
+            loadCategory(DrinkType.HOT)
+        }
+
+        btnIced.setOnClickListener {
+            loadCategory(DrinkType.ICED)
+        }
+
+        btnSpecial.setOnClickListener {
+            loadCategory(DrinkType.SPECIAL)
+        }
+    }
+
+    private fun loadCategory(type: DrinkType) {
+        val menu = CoffeeRepository.getMenu(type)
+
+        recycler.adapter = MenuAdapter(menu) { item ->
+            val priceText = "$" + item.basePrice
+                .setScale(2, RoundingMode.HALF_UP)
+                .toPlainString()
+
+            Toast.makeText(
+                this,
+                "You selected: ${item.displayName} – $priceText",
+                Toast.LENGTH_SHORT
+            ).show()
+        }
     }
 }
