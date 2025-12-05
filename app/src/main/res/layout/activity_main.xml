@@ -63,9 +63,7 @@
                 android:textColor="@android:color/white"
                 app:cornerRadius="20dp" />
 
-            <View
-                android:layout_width="8dp"
-                android:layout_height="0dp" />
+            <View android:layout_width="8dp" android:layout_height="0dp" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnIced"
@@ -79,11 +77,8 @@
                 android:textColor="@android:color/white"
                 app:cornerRadius="20dp" />
 
-            <View
-                android:layout_width="8dp"
-                android:layout_height="0dp" />
+            <View android:layout_width="8dp" android:layout_height="0dp" />
 
-            <!-- Specials button -->
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnSpecial"
                 android:layout_width="0dp"
@@ -97,10 +92,9 @@
                 app:cornerRadius="20dp" />
 
         </LinearLayout>
-
     </LinearLayout>
 
-    <!-- Menu List -->
+    <!-- Coffee Menu -->
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/menuList"
         android:layout_width="match_parent"
@@ -110,38 +104,15 @@
         android:clipToPadding="false"
         tools:listitem="@layout/menu_item" />
 
-    <!-- Cart summary bar at bottom -->
-    <LinearLayout
-        android:id="@+id/cartBar"
-        android:layout_width="match_parent"
-        android:layout_height="56dp"
-        android:orientation="horizontal"
-        android:paddingStart="16dp"
-        android:paddingEnd="16dp"
-        android:paddingTop="8dp"
-        android:paddingBottom="8dp"
-        android:gravity="center_vertical"
-        android:background="@color/coffeeDark">
-
-        <TextView
-            android:id="@+id/txtCartSummary"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:text="No items selected"
-            android:textSize="14sp"
-            android:textColor="@android:color/white" />
-
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnViewCart"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="View Cart"
-            android:textAllCaps="false"
-            android:textSize="14sp"
-            android:backgroundTint="@color/coffeeAccent"
-            android:textColor="@android:color/white"
-            app:cornerRadius="16dp" />
-    </LinearLayout>
+    <!-- FAB - VIEW CART -->
+    <com.google.android.material.floatingactionbutton.FloatingActionButton
+        android:id="@+id/btnViewCart"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="end"
+        android:layout_margin="20dp"
+        app:srcCompat="@drawable/ic_coffee"
+        app:tint="@android:color/white"
+        android:backgroundTint="@color/coffeeAccent" />
 
 </LinearLayout>

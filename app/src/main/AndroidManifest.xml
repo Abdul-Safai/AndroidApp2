@@ -11,6 +11,7 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.CoffeeApp">      <!-- FIXED THEME -->
         <activity android:name=".CartActivity" />
+        <activity android:name=".CartActivity" />
 
         <activity
             android:name=".MainActivity"

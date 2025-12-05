@@ -7,17 +7,32 @@ import android.widget.ImageView
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import com.trios2025dej.androidapp2.R
-import com.trios2025dej.androidapp2.data.MenuItem
+import com.trios2025dej.androidapp2.data.Drink
+import java.math.RoundingMode
 
 class MenuAdapter(
-    private val items: List<MenuItem>,
-    private val onClick: (MenuItem) -> Unit
+    private val items: List<Drink>,
+    private val onItemClick: (Drink) -> Unit
 ) : RecyclerView.Adapter<MenuAdapter.MenuViewHolder>() {
 
-    class MenuViewHolder(view: View) : RecyclerView.ViewHolder(view) {
-        val txtName: TextView = view.findViewById(R.id.txtName)
-        val txtPrice: TextView = view.findViewById(R.id.txtPrice)
-        val imgIcon: ImageView = view.findViewById(R.id.imgIcon)
+    inner class MenuViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
+        private val imgIcon: ImageView = itemView.findViewById(R.id.imgIcon)
+        private val txtName: TextView = itemView.findViewById(R.id.txtName)
+        private val txtPrice: TextView = itemView.findViewById(R.id.txtPrice)
+
+        fun bind(drink: Drink) {
+            imgIcon.setImageResource(drink.iconResId)
+            txtName.text = drink.displayName
+
+            val priceText = "$" + drink.basePrice
+                .setScale(2, RoundingMode.HALF_UP)
+                .toPlainString()
+            txtPrice.text = priceText
+
+            itemView.setOnClickListener {
+                onItemClick(drink)
+            }
+        }
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): MenuViewHolder {
@@ -27,15 +42,7 @@ class MenuAdapter(
     }
 
     override fun onBindViewHolder(holder: MenuViewHolder, position: Int) {
-        val item = items[position]
-
-        holder.txtName.text = item.displayName
-        holder.txtPrice.text = "$${item.basePrice}"
-        holder.imgIcon.setImageResource(item.iconRes)
-
-        holder.itemView.setOnClickListener {
-            onClick(item)
-        }
+        holder.bind(items[position])
     }
 
     override fun getItemCount(): Int = items.size

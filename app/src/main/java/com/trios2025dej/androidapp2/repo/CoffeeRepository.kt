@@ -1,86 +1,89 @@
 package com.trios2025dej.androidapp2.repo
 
 import com.trios2025dej.androidapp2.R
+import com.trios2025dej.androidapp2.data.Drink
 import com.trios2025dej.androidapp2.data.DrinkType
-import com.trios2025dej.androidapp2.data.MenuItem
 import java.math.BigDecimal
 
 object CoffeeRepository {
 
-    // One master list with all drinks
-    private val allMenu = listOf(
+    // Simple menu – all using ic_coffee so we don’t create missing drawables
+    private val allDrinks = listOf(
         // HOT
-        MenuItem(
+        Drink(
             id = 1,
             displayName = "Americano",
             basePrice = BigDecimal("2.49"),
-            type = DrinkType.HOT,
-            iconRes = R.drawable.ic_coffee   // use any icon that EXISTS
+            iconResId = R.drawable.ic_coffee,
+            type = DrinkType.HOT
         ),
-        MenuItem(
+        Drink(
             id = 2,
             displayName = "Cappuccino",
-            basePrice = BigDecimal("3.49"),
-            type = DrinkType.HOT,
-            iconRes = R.drawable.ic_coffee
+            basePrice = BigDecimal("3.29"),
+            iconResId = R.drawable.ic_coffee,
+            type = DrinkType.HOT
         ),
-        MenuItem(
+        Drink(
             id = 3,
             displayName = "Latte",
-            basePrice = BigDecimal("3.29"),
-            type = DrinkType.HOT,
-            iconRes = R.drawable.ic_coffee
+            basePrice = BigDecimal("3.49"),
+            iconResId = R.drawable.ic_coffee,
+            type = DrinkType.HOT
         ),
 
         // ICED
-        MenuItem(
+        Drink(
             id = 4,
             displayName = "Iced Coffee",
             basePrice = BigDecimal("2.99"),
-            type = DrinkType.ICED,
-            iconRes = R.drawable.ic_coffee
+            iconResId = R.drawable.ic_coffee,
+            type = DrinkType.ICED
         ),
-        MenuItem(
+        Drink(
             id = 5,
             displayName = "Iced Latte",
-            basePrice = BigDecimal("3.59"),
-            type = DrinkType.ICED,
-            iconRes = R.drawable.ic_coffee
+            basePrice = BigDecimal("3.79"),
+            iconResId = R.drawable.ic_coffee,
+            type = DrinkType.ICED
         ),
-        MenuItem(
+        Drink(
             id = 6,
-            displayName = "Iced Caramel Macchiato",
+            displayName = "Iced Caramel",
             basePrice = BigDecimal("3.99"),
-            type = DrinkType.ICED,
-            iconRes = R.drawable.ic_coffee
+            iconResId = R.drawable.ic_coffee,
+            type = DrinkType.ICED
         ),
 
-        // SPECIAL
-        MenuItem(
+        // SPECIALS
+        Drink(
             id = 7,
             displayName = "Mocha Deluxe",
             basePrice = BigDecimal("4.29"),
-            type = DrinkType.SPECIAL,
-            iconRes = R.drawable.ic_coffee
+            iconResId = R.drawable.ic_coffee,
+            type = DrinkType.SPECIAL
         ),
-        MenuItem(
+        Drink(
             id = 8,
             displayName = "Hazelnut Dream",
             basePrice = BigDecimal("4.49"),
-            type = DrinkType.SPECIAL,
-            iconRes = R.drawable.ic_coffee
+            iconResId = R.drawable.ic_coffee,
+            type = DrinkType.SPECIAL
         ),
-        MenuItem(
+        Drink(
             id = 9,
             displayName = "Vanilla Cloud",
-            basePrice = BigDecimal("4.19"),
-            type = DrinkType.SPECIAL,
-            iconRes = R.drawable.ic_coffee
+            basePrice = BigDecimal("4.39"),
+            iconResId = R.drawable.ic_coffee,
+            type = DrinkType.SPECIAL
         )
     )
 
-    // Filter by DrinkType
-    fun getMenu(type: DrinkType): List<MenuItem> {
-        return allMenu.filter { it.type == type }
+    fun getMenu(type: DrinkType? = null): List<Drink> {
+        return if (type == null) {
+            allDrinks
+        } else {
+            allDrinks.filter { it.type == type }
+        }
     }
 }
