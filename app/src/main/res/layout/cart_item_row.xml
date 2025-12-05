@@ -1,76 +1,37 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.cardview.widget.CardView
-    xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
-    android:layout_height="80dp"
-    android:layout_margin="8dp"
-    app:cardElevation="6dp"
-    app:cardCornerRadius="14dp">
+    android:layout_height="wrap_content"
+    android:orientation="horizontal"
+    android:padding="8dp">
 
     <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:orientation="horizontal"
-        android:gravity="center_vertical"
-        android:padding="12dp">
-
-        <ImageView
-            android:id="@+id/imgCartIcon"
-            android:layout_width="55dp"
-            android:layout_height="55dp"
-            android:layout_marginRight="12dp"
-            android:src="@drawable/ic_coffee" />
-
-        <LinearLayout
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:orientation="vertical">
-
-            <TextView
-                android:id="@+id/txtCartName"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Latte"
-                android:textSize="16sp"
-                android:textStyle="bold"
-                android:textColor="#222" />
-
-            <TextView
-                android:id="@+id/txtCartLineTotal"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="$3.49"
-                android:textSize="14sp"
-                android:textColor="#795548" />
-        </LinearLayout>
-
-        <ImageButton
-            android:id="@+id/btnCartMinus"
-            android:layout_width="32dp"
-            android:layout_height="32dp"
-            android:background="@android:color/transparent"
-            android:src="@android:drawable/ic_media_previous"
-            android:contentDescription="Minus" />
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:orientation="vertical">
 
         <TextView
-            android:id="@+id/txtCartQty"
-            android:layout_width="32dp"
+            android:id="@+id/txtCartItemName"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:gravity="center"
-            android:text="1"
+            android:text="Drink Name"
+            android:textColor="@android:color/black"
             android:textSize="16sp"
-            android:textColor="#222" />
+            android:textStyle="bold" />
 
-        <ImageButton
-            android:id="@+id/btnCartPlus"
-            android:layout_width="32dp"
-            android:layout_height="32dp"
-            android:background="@android:color/transparent"
-            android:src="@android:drawable/ic_media_next"
-            android:contentDescription="Plus" />
-
+        <TextView
+            android:id="@+id/txtCartItemDetails"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Qty: 1   $3.50"
+            android:textColor="@android:color/black"
+            android:textSize="14sp" />
     </LinearLayout>
 
-</androidx.cardview.widget.CardView>
+    <Button
+        android:id="@+id/btnRemoveItem"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Remove" />
+</LinearLayout>

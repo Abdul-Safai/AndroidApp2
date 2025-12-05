@@ -1,39 +1,28 @@
-// app/src/main/java/com/trios2025dej/androidapp2/data/CartStore.kt
 package com.trios2025dej.androidapp2.data
 
 import java.math.BigDecimal
 
 object CartStore {
 
-    // internal list of cart items
-    private val items = mutableListOf<CartItem>()
+    private val items = mutableListOf<Drink>()
 
     fun add(drink: Drink) {
-        val existing = items.firstOrNull { it.drink.id == drink.id }
-        if (existing != null) {
-            existing.quantity++
-        } else {
-            items.add(CartItem(drink, 1))
-        }
+        items.add(drink)
     }
+
+    fun getItems(): MutableList<Drink> = items
 
     fun remove(drink: Drink) {
-        val existing = items.firstOrNull { it.drink.id == drink.id }
-        if (existing != null) {
-            existing.quantity--
-            if (existing.quantity <= 0) {
-                items.remove(existing)
-            }
-        }
+        items.remove(drink)
     }
-
-    // ✅ This is what CartAdapter.refreshFromStore() uses
-    fun getItems(): MutableList<CartItem> = items
 
     fun clear() {
         items.clear()
     }
 
-    fun total(): BigDecimal =
-        items.fold(BigDecimal.ZERO) { acc, item -> acc + item.lineTotal }
+    fun getTotal(): BigDecimal {
+        return items.fold(BigDecimal.ZERO) { acc, drink ->
+            acc + drink.basePrice  // ⬅️ uses your real price field
+        }
+    }
 }
